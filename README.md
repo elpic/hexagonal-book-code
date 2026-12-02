@@ -1,0 +1,57 @@
+# Hexagonal Architecture, the code
+
+The companion repository for the book *Hexagonal Architecture: The Rule, the Pieces, and the
+Pressure*. Every listing in the book is extracted from a file here, and every chapter's tests run.
+
+If a listing and the code disagree, the book's build fails. That is the only reason this
+repository exists.
+
+## Run it
+
+```bash
+docker compose up -d db                 # Postgres on localhost:5432
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q tests/ch01
+```
+
+Six tests, one database, no network.
+
+## What chapter 1 contains
+
+`examples/ch01/` holds the three files the first chapter quotes:
+
+- `reserve_handler.py`: the endpoint, in two regions (`read` and `write`) because the book shows it
+  in two halves. It runs: `python3 examples/ch01/reserve_handler.py` serves on port 8080.
+- `release_expired.py`: the job that copies the rule.
+- `v0_naive.py`: the first version, which is twelve lines and honest.
+
+The regions are marked in the files:
+
+```python
+# region: rule
+...
+# endregion
+```
+
+The book names a region, never a line number, because line numbers rot.
+
+## The job in chapter 1 is wrong on purpose
+
+`release_expired.py` releases an expired hold only when `qty > on_hand - reserved`, which is the
+endpoint's question asked in the wrong place. The test in `tests/ch01` asserts what the code
+actually does, and its name says so: `test_the_copied_guard_asks_the_wrong_question`.
+
+That is the subject of the chapter. Later chapters replace both the guard and the counter.
+
+## How the book checks this repository
+
+From the manuscript repository:
+
+```bash
+./bin/book-verify --code ../hexagonal-book-code
+```
+
+For every `<!-- verify: examples/ch01/file.py#region -->` marker it checks the file and region
+exist, compares the extracted text with the listing on the page, and runs that chapter's tests.
+A drifted listing is a build failure, not a typo.
