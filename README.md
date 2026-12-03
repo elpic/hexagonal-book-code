@@ -36,6 +36,18 @@ The regions are marked in the files:
 
 The book names a region, never a line number, because line numbers rot.
 
+## What chapter 2 contains
+
+`examples/ch02/` is the same rule, with a boundary around it:
+
+- `core/stock.py`: a `Protocol` the core declares for itself, and `can_reserve`, which takes numbers
+  and imports nothing outside the language.
+- `adapters/postgres_stock.py`: a class that satisfies the protocol without importing it.
+- `main.py`: the only file that knows both halves exist.
+
+`tests/ch02/test_rule.py` tests the rule with no database. `tests/ch02/test_adapter.py` checks that
+the adapter answers the way the core expects, against the real Postgres.
+
 ## The job in chapter 1 is wrong on purpose
 
 `release_expired.py` releases an expired hold only when `qty > on_hand - reserved`, which is the
