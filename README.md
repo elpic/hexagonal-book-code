@@ -42,7 +42,9 @@ The book names a region, never a line number, because line numbers rot.
 
 - `core/stock.py`: a `Protocol` the core declares for itself, and `can_reserve`, which takes numbers
   and imports nothing outside the language.
-- `adapters/postgres_stock.py`: a class that satisfies the protocol without importing it.
+- `adapters/postgres_stock.py`: a class that imports the protocol and inherits it, so the arrow
+  points from the adapter to the core and the checker reports a mismatch where the class is
+  declared.
 - `main.py`: the only file that knows both halves exist.
 
 `tests/ch02/test_rule.py` tests the rule with no database. `tests/ch02/test_adapter.py` checks that
