@@ -1,9 +1,12 @@
-"""One adapter that happens to satisfy StockReader, without importing it."""
+"""One adapter that says out loud which protocol it implements."""
 
 import psycopg
 
+# region: adapter
+from examples.ch02.core.stock import StockReader
 
-class PostgresStock:
+
+class PostgresStock(StockReader):
     def __init__(self, conn: psycopg.Connection):
         self.conn = conn
 
@@ -12,3 +15,4 @@ class PostgresStock:
             "SELECT on_hand, reserved FROM stock WHERE sku = %s", (sku,)
         ).fetchone()
         return row if row else (0, 0)
+# endregion
