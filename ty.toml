@@ -1,0 +1,7 @@
+[src]
+# Two chapter 1 files cannot be type-checked as they stand, and both for the same
+# reason: they are quotes. v0_naive.py is a five-line fragment that calls a
+# function its caller owns. release_expired.py is the job exactly as the book
+# prints it, and the book prints it without a guard for a row that is gone.
+# Neither is a licence: chapter 2 onwards is checked in full.
+exclude = ["examples/ch01/v0_naive.py", "examples/ch01/release_expired.py"]

@@ -30,12 +30,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
+          enable-cache: true
 
       - name: Dependencies
-        run: python3 -m pip install -r requirements.txt ty
+        run: uv sync --frozen
 
       - name: Schema
         env:
@@ -43,7 +44,7 @@ jobs:
         run: psql -h localhost -U warehouse -d warehouse -f schema.sql
 
       - name: The chapter tests run
-        run: python3 -m pytest -q
+        run: uv run pytest
 
       - name: The types hold
-        run: ty check examples tests
+        run: uv run ty check examples tests

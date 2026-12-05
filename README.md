@@ -9,10 +9,9 @@ repository exists.
 ## Run it
 
 ```bash
-docker compose up -d db                 # Postgres on localhost:5432
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q tests/ch01
+docker compose up -d db        # Postgres on localhost:5432
+uv sync                        # the environment, from the lock file
+uv run pytest tests/ch01
 ```
 
 Six tests, one database, no network.
@@ -65,8 +64,8 @@ the chapter tests against Postgres, then `ty` over `examples/` and `tests/`.
 
 ```bash
 docker compose up -d db
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt ty
-.venv/bin/python -m pytest -q && .venv/bin/ty check examples tests
+uv sync
+uv run pytest && uv run ty check examples tests
 ```
 
 ## How the book checks this repository
