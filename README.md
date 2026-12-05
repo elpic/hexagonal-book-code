@@ -58,6 +58,17 @@ actually does, and its name says so: `test_the_copied_guard_asks_the_wrong_quest
 
 That is the subject of the chapter. Later chapters replace both the guard and the counter.
 
+## How changes get here
+
+Pull requests only; `main` is protected and requires the **Tests** check to pass. The workflow runs
+the chapter tests against Postgres, then `ty` over `examples/` and `tests/`.
+
+```bash
+docker compose up -d db
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt ty
+.venv/bin/python -m pytest -q && .venv/bin/ty check examples tests
+```
+
 ## How the book checks this repository
 
 From the manuscript repository:

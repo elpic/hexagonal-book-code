@@ -1,0 +1,49 @@
+name: Tests
+
+# The book's promise is that every listing comes from a file that runs. This is
+# where that promise is kept for the code itself: the chapter tests, against a
+# real Postgres, and the type checker the book recommends.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: warehouse
+          POSTGRES_PASSWORD: warehouse
+          POSTGRES_DB: warehouse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U warehouse"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencies
+        run: python3 -m pip install -r requirements.txt ty
+
+      - name: Schema
+        env:
+          PGPASSWORD: warehouse
+        run: psql -h localhost -U warehouse -d warehouse -f schema.sql
+
+      - name: The chapter tests run
+        run: python3 -m pytest -q
+
+      - name: The types hold
+        run: ty check examples tests
