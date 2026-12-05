@@ -70,9 +70,11 @@ def hold(conn, sku, qty):
 
 def reserved_of(sku):
     with psycopg.connect(DB) as fresh:
-        return fresh.execute(
+        row = fresh.execute(
             "SELECT reserved FROM stock WHERE sku = %s", (sku,)
-        ).fetchone()[0]
+        ).fetchone()
+    assert row is not None
+    return row[0]
 
 
 def test_the_copied_guard_asks_the_wrong_question(stock):
